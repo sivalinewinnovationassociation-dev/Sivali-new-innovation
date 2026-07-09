@@ -1,0 +1,440 @@
+/* --- Global Theme & Overrides --- */
+:root {
+    --bg-dark: #0a0f1d;
+    --card-bg: rgba(16, 24, 48, 0.75);
+    --tech-yellow: #f4d03f;
+    --tech-green: #2ecc71;
+    --tech-blue: #00d2ff;
+    --text-white: #ffffff;
+    --text-gray: #a0aed0;
+    --border-color: rgba(0, 210, 255, 0.2);
+    --font-heading: 'Orbitron', sans-serif;
+    --font-sub: 'Rajdhani', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    padding-top: 75px; /* Adjusts for fixed navbar */
+}
+
+/* --- Helpers & Typography --- */
+.font-heading { font-family: var(--font-heading); }
+.font-sub { font-family: var(--font-sub); }
+.text-gray { color: var(--text-gray); }
+.tracking-1 { letter-spacing: 1px; }
+.max-w-600 { max-width: 600px; }
+
+/* --- Particles Overlay --- */
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at 50% 50%, #111a36 0%, #0a0f1d 100%);
+}
+
+/* --- Custom Bootstrap Navbar Integration --- */
+.dynamic-navbar {
+    background: rgba(10, 15, 29, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.max-nav-container {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.nav-logo {
+    height: 45px;
+    object-fit: contain;
+}
+
+.brand-text {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    color: var(--text-white);
+}
+
+.accent-text {
+    color: var(--tech-yellow);
+    text-shadow: 0 0 10px rgba(244, 208, 63, 0.4);
+}
+
+.custom-link {
+    color: var(--text-gray) !important;
+    font-size: 1.15rem;
+    position: relative;
+    padding-bottom: 2px !important;
+    transition: all 0.3s ease;
+}
+
+.custom-link:hover, .custom-link.active {
+    color: var(--tech-blue) !important;
+    text-shadow: 0 0 8px var(--tech-blue);
+}
+
+.custom-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--tech-green), var(--tech-blue));
+    transition: width 0.3s ease;
+}
+
+.custom-link:hover::after, .custom-link.active::after {
+    width: 100%;
+}
+
+.custom-toggler {
+    border-color: var(--border-color);
+}
+.custom-toggler .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* --- Hero Layout --- */
+.hero-section {
+    height: calc(100vh - 75px);
+}
+
+.hero-content h1 {
+    font-family: var(--font-heading);
+    background: linear-gradient(45deg, var(--tech-yellow), var(--tech-green), var(--tech-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glow-cycle 6s linear infinite;
+}
+
+.btn-tech {
+    display: inline-block;
+    padding: 12px 35px;
+    font-family: var(--font-heading);
+    color: var(--text-white);
+    text-decoration: none;
+    border: 2px solid var(--tech-blue);
+    background: rgba(0, 210, 255, 0.05);
+    border-radius: 4px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+}
+
+.btn-tech:hover {
+    background: var(--tech-blue);
+    color: var(--bg-dark);
+    box-shadow: 0 0 25px var(--tech-blue);
+    transform: translateY(-2px);
+}
+
+/* --- Component Typography --- */
+.section-title {
+    font-family: var(--font-heading);
+    text-align: center;
+    font-size: 2.3rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.neon-blue { color: var(--tech-blue); text-shadow: 0 0 10px rgba(0,210,255,0.5); }
+.neon-green { color: var(--tech-green); text-shadow: 0 0 10px rgba(46,204,113,0.5); }
+.neon-yellow { color: var(--tech-yellow); text-shadow: 0 0 10px rgba(244,208,63,0.5); }
+
+/* --- About & Counter Style --- */
+.lead-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, rgba(46, 204, 113, 0.1), rgba(0, 210, 255, 0.1));
+    border: 1px solid var(--tech-green);
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(46, 204, 113, 0.15);
+}
+
+.stat-icon {
+    font-size: 2.8rem;
+    color: var(--tech-green);
+}
+
+/* --- Tech Cards Structure --- */
+.tech-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.tech-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--tech-blue);
+    box-shadow: 0 10px 30px rgba(0, 210, 255, 0.15);
+}
+
+.card-icon { font-size: 2.5rem; }
+.text-yellow { color: var(--tech-yellow); }
+.text-blue { color: var(--tech-blue); }
+.text-green { color: var(--tech-green); }
+
+.tech-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+}
+
+/* --- Crew Layout Elements --- */
+.tier-1 {
+    border-color: var(--tech-yellow);
+}
+.tier-1:hover {
+    border-color: var(--tech-green);
+}
+
+.avatar-placeholder {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    border: 2px dashed var(--tech-blue);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: var(--text-gray);
+}
+
+.crew-role {
+    display: inline-block;
+    padding: 3px 12px;
+    background: rgba(0, 210, 255, 0.1);
+    border: 1px solid var(--tech-blue);
+    color: var(--tech-blue);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-family: var(--font-heading);
+}
+
+/* --- Tech Footer Element --- */
+.footer {
+    background: #060912;
+}
+
+.social-link {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-white);
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    transform: translateY(-3px);
+    color: #000;
+}
+.instagram:hover { background: #e1306c; box-shadow: 0 0 15px #e1306c; border:none; }
+.facebook:hover { background: #1877f2; box-shadow: 0 0 15px #1877f2; border:none; }
+.whatsapp:hover { background: #25d366; box-shadow: 0 0 15px #25d366; border:none; }
+.gmail:hover { background: #ea4335; box-shadow: 0 0 15px #ea4335; border:none; }
+
+/* --- Reveal Engine --- */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes glow-cycle {
+    0%, 100% { filter: drop-shadow(0 0 10px rgba(0,210,255,0.2)); }
+    50% { filter: drop-shadow(0 0 15px rgba(46,204,113,0.4)); }
+}
+
+/* ==========================================
+   CRITICAL MOBILE OPTIMIZATION (COMPACT SIZE)
+   ========================================== */
+@media (max-width: 576px) {
+    body {
+        padding-top: 60px; /* Tighter padding for a smaller navbar */
+    }
+
+    /* Navbar Elements */
+    .nav-logo {
+        height: 32px; /* Made logos smaller */
+    }
+    .brand-text {
+        font-size: 0.85rem; /* Reduced brand text scaling */
+    }
+    .navbar-nav {
+        padding: 10px 0;
+    }
+    .custom-link {
+        font-size: 1rem !important;
+        padding: 6px 0 !important;
+    }
+
+    /* Hero Section Scale Down */
+    .hero-section {
+        height: calc(85vh - 60px); /* Lower height to bring text up */
+    }
+    .hero-content h1 {
+        font-size: 1.85rem !important; /* Significantly reduced heading sizes */
+        letter-spacing: 1px;
+    }
+    .hero-content p {
+        font-size: 0.95rem !important;
+        margin-bottom: 25px !important;
+    }
+    .btn-tech {
+        padding: 8px 22px; /* Smaller call to action buttons */
+        font-size: 0.85rem;
+    }
+
+    /* Section Layout Compressors */
+    .container {
+        padding-top: 2.5rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+    .section-title {
+        font-size: 1.5rem;
+        margin-bottom: 30px !important;
+    }
+
+    /* About Us & Stats Card Miniaturization */
+    .lead-text {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        text-align: center;
+    }
+    .stat-card {
+        padding: 20px !important;
+    }
+    .stat-icon {
+        font-size: 2rem;
+    }
+    .stat-card h3 {
+        font-size: 2.2rem !important;
+    }
+    .stat-card p {
+        font-size: 0.75rem;
+    }
+
+    /* Achievements & Crew Cards Compressing */
+    .tech-card {
+        padding: 15px !important; /* Tighter inner margins */
+    }
+    .card-icon {
+        font-size: 1.8rem;
+        margin-bottom: 8px !important;
+    }
+    .tech-card h3 {
+        font-size: 0.95rem !important; /* Smaller card headings */
+        margin-bottom: 6px !important;
+    }
+    .tech-card p {
+        font-size: 0.8rem;
+        line-height: 1.5;
+    }
+
+    /* Crew Row Changes */
+    .avatar-placeholder {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+        margin-bottom: 10px !important;
+    }
+    .crew-role {
+        font-size: 0.65rem;
+        padding: 2px 8px;
+    }
+
+    /* Footer Sizing Fixes */
+    .footer-logos img {
+        height: 38px !important;
+    }
+    .footer h3 {
+        font-size: 1.1rem;
+    }
+    .footer p {
+        font-size: 0.8rem;
+    }
+    .social-link {
+        width: 35px;
+        height: 35px;
+        font-size: 0.95rem;
+    }
+    .footer-bottom {
+        font-size: 0.75rem;
+    }
+}
+
+/* --- Special Insight'26 Button Style --- */
+.btn-insight {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0a0f1d !important;
+    background: linear-gradient(135deg, var(--tech-yellow), var(--tech-green));
+    padding: 6px 18px;
+    border-radius: 4px;
+    border: none;
+    letter-spacing: 1px;
+    box-shadow: 0 0 12px rgba(46, 204, 113, 0.4);
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.btn-insight:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 22px rgba(244, 208, 63, 0.7);
+    filter: brightness(1.1);
+}
+
+/* --- Circle Mask Transition Overlay --- */
+/* --- Coordinates Managed Dynamically via script.js --- */
+#transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #060912;
+    z-index: 9999;
+    pointer-events: none;
+    clip-path: circle(0% at 50% 50%); /* Safe fallback default */
+}
+
+#transition-overlay.active {
+    /* Expands to cover the entire layout screen */
+    clip-path: circle(150% at 50% 50%);
+}
+
+/* Mobile Adjustments for the new button */
+@media (max-width: 576px) {
+    .btn-insight {
+        font-size: 0.85rem;
+        padding: 5px 14px;
+        width: 100%;
+        text-align: center;
+    }
+}
